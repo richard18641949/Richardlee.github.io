@@ -1,41 +1,569 @@
 
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
- 
-    <title>Liang Lee | Academic Website</title>
-    <link rel="stylesheet" href="style.css">
-    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liang Lee | Academic Website</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    background: #f5f4f0;
+    color: #263445;
+    font-family: Georgia, "Noto Serif", serif;
+    line-height: 1.85;
+}
+header {
+    background: #182d45;
+    color: white;
+    padding: 60px 24px;
+    text-align: center;
+}
+header h1 {
+    font-size: 3rem;
+    margin: 0;
+    letter-spacing: 3px;
+}
+header p {
+    font-size: 1.15rem;
+    margin: 12px auto;
+    max-width: 850px;
+    color: #e0e7ef;
+}
+nav {
+    background: #ffffff;
+    border-bottom: 1px solid #d7dce2;
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    text-align: center;
+}
+nav a {
+    display: inline-block;
+    color: #203a56;
+    text-decoration: none;
+    margin: 5px 10px;
+    font-size: 0.95rem;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+.languages {
+    text-align: center;
+    padding: 18px;
+}
+button {
+    background: white;
+    color: #203a56;
+    border: 1px solid #203a56;
+    border-radius: 5px;
+    padding: 9px 16px;
+    margin: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+button:hover, button.active {
+    background: #203a56;
+    color: white;
+}
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 10px 20px 40px;
+}
+section {
+    background: white;
+    border: 1px solid #e0e2e5;
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin: 20px 0;
+    scroll-margin-top: 100px;
+}
+h2 {
+    color: #182d45;
+    border-bottom: 2px solid #b49a68;
+    padding-bottom: 10px;
+    margin-top: 0;
+    font-size: 1.65rem;
+}
+h3 {
+    color: #203a56;
+    font-size: 1.15rem;
+    margin-bottom: 5px;
+}
+p {
+    margin: 8px 0;
+}
+li {
+    margin-bottom: 9px;
+}
+.meta {
+    color: #58697b;
+    font-size: 0.95rem;
+}
+.entry {
+    padding: 12px 0 18px;
+    border-bottom: 1px solid #e4e6e8;
+}
+.entry:last-child {
+    border-bottom: none;
+}
+.paper {
+    font-style: italic;
+}
+footer {
+    background: #182d45;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+[hidden] {
+    display: none !important;
+}
+@media (max-width: 600px) {
+    header {
+        padding: 35px 15px;
+    }
+    header h1 {
+        font-size: 2.2rem;
+    }
+    section {
+        padding: 20px 17px;
+    }
+    nav a {
+        font-size: 0.85rem;
+        margin: 3px 6px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <img src="profile.jpg" alt="生活照 " width="200">
-    <h1>Liang Lee</h1>
-
-    <h2>About Me</h2>
-
-    <p>
-        I am a Master's student in Graduate Institute of Ethnomusicology
-        at National Taiwan Normal University.
+<header>
+    <h1 id="name">Liang Lee</h1>
+    <p id="subtitle">
+        M.A. student, Graduate Institute of Ethnomusicology,
+        College of Music, National Taiwan Normal University
     </p>
+</header>
 
-    <h2>Research Interests</h2>
+<div class="languages">
+    <button onclick="changeLanguage('en')" id="btn-en">English</button>
+    <button onclick="changeLanguage('zh')" id="btn-zh">中文</button>
+    <button onclick="changeLanguage('ja')" id="btn-ja">日本語</button>
+    <button onclick="changeLanguage('ko')" id="btn-ko">한국어</button>
+</div>
 
-    <ul>
-        <li>Ethnomusicology</li>
-        <li>Indigenous Music</li>
-        <li>Digital Music Archives</li>
-        <li>Music Encoding</li>
-        <li>Music Information Retrieval</li>
-    </ul>
+<nav id="navigation"></nav>
 
-    <h2>Contact</h2>
+<main id="content"></main>
 
-    <p>Thank you for visiting my website.</p>
+<footer>
+    <p>© 2026 Liang Lee</p>
+    <p>Academic Personal Website</p>
+</footer>
+
+<script>
+
+const data = {
+
+en: {
+name: "Liang Lee",
+subtitle: "M.A. student, Graduate Institute of Ethnomusicology, College of Music, National Taiwan Normal University",
+
+titles: [
+"Profile",
+"Education",
+"International Exchange",
+"Research Interests",
+"Conference Presentations",
+"Publications",
+"Invited Lecture",
+"Scholarships and Research Grants"
+],
+
+profile: `Born in Kaohsiung, Taiwan in 2001, Liang Lee began studying the violin at the age of six and the piano at eight. During senior high school and university, he also undertook elective coursework in conducting and vocal studies. Having graduated from the Department of Music at Soochow University, he is currently pursuing an M.A. in Ethnomusicology at National Taiwan Normal University. His principal research interest lies in the compilation and development of datasets for traditional music.`,
+
+education: [
+["Graduate Institute of Ethnomusicology, National Taiwan Normal University", "M.A. student", "Expected year of completion: 2027"],
+["Department of Music, Soochow University", "B.A.", "September 2019 – June 2023"]
+],
+
+exchange: [
+["Sookmyung Women’s University, South Korea", "Exchange student", "March 2026 – July 2026"]
+],
+
+interests: [
+"Archiving and development of Indigenous music datasets",
+"Music Encoding Initiative (MEI)",
+"Digital preservation and production of gongche notation"
+],
+
+conferences: [
+["ICTMD MEA 2026", "July 2026 | Taipei, Taiwan",
+"From Digital Archives to Education: The Integration of the 1967 Truku Recordings into Music Education in Taiwan.",
+"Presentation language: English"],
+
+["MEC 2026", "May 2026 | Tokyo, Japan",
+"Encoding the 1967 Truku Field Recordings in MEI: Possibilities, Limitations, and Temporary Solutions",
+"Presentation language: English"],
+
+["Digital Libraries for Musicology (DLfM) 2025", "September 2025 | Seoul, South Korea",
+"Reviving Lost Voices: Digital Archiving of Indigenous Folk Song Field Recordings from 1960s Taiwan.",
+"Presentation language: English"]
+],
+
+publications: [
+["Lee, Liang. (2025).",
+"From Wagner’s Music Dramas to the Appropriation and Political Propaganda of the Third Reich: A Case Study of Parsifal.",
+"Shuangxi Music Journal, 1(10), 5–15."],
+
+["Lee, Liang. (2023).",
+"A Preliminary Study of the Transmission of Japanese Noh Theatre.",
+"Shuangxi Music Journal, 1(8), 2–6."]
+],
+
+lecture: [
+["The Preservation and Management of Traditional Musical Notation in the Digital Age: The Music Encoding Initiative as a Case Study.",
+"July 2026 | Beijing, China",
+"Presentation language: Mandarin Chinese"]
+],
+
+grants: [
+["National Taiwan Normal University Grant for Overseas Study", "TWD 42,000"],
+["National Science and Technology Council Grant for Graduate Students’ Participation in International Conferences", "TWD 25,000"],
+["MEC 2026 Scholarship", "EUR 500"]
+]
+},
+
+zh: {
+name: "李亮",
+subtitle: "國立臺灣師範大學音樂學院民族音樂研究所碩士生",
+
+titles: [
+"個人簡介",
+"學歷",
+"國際交換留學",
+"研究領域",
+"研討會發表紀錄",
+"期刊文章",
+"演講發表",
+"獎學金與研究補助"
+],
+
+profile: `2001 年出生於臺灣高雄。六歲開始學習小提琴，八歲開始學習鋼琴；高中及大學期間曾選修指揮與聲樂相關課程。畢業於東吳大學音樂學系，現就讀於國立臺灣師範大學民族音樂研究所碩士班，主要研究方向為傳統音樂資料集之建構與整理。`,
+
+education: [
+["國立臺灣師範大學民族音樂研究所", "碩士班在學", "預計 2027 年畢業"],
+["東吳大學音樂學系", "學士", "2019 年 9 月－2023 年 6 月"]
+],
+
+exchange: [
+["韓國淑明女子大學", "交換學生", "2026 年 3 月－2026 年 7 月"]
+],
+
+interests: [
+"原住民族音樂資料集之典藏與建置",
+"音樂編碼倡議（Music Encoding Initiative, MEI）",
+"工尺譜之數位化保存與製作"
+],
+
+conferences: [
+["ICTMD MEA 2026", "2026 年 7 月｜臺灣臺北",
+"From Digital Archives to Education: The Integration of the 1967 Truku Recordings into Music Education in Taiwan.",
+"發表語言：英語"],
+
+["MEC 2026", "2026 年 5 月｜日本東京",
+"Encoding the 1967 Truku Field Recordings in MEI: Possibilities, Limitations, and Temporary Solutions",
+"發表語言：英語"],
+
+["Digital Libraries for Musicology (DLfM) 2025", "2025 年 9 月｜韓國首爾",
+"Reviving Lost Voices: Digital Archiving of Indigenous Folk Song Field Recordings from 1960s Taiwan.",
+"發表語言：英語"]
+],
+
+publications: [
+["李亮（2025）",
+"從華格納樂劇探討第三帝國的挪用與政治宣傳：以《帕西法爾》為例",
+"《雙溪樂刊》，1（10），5–15。"],
+
+["李亮（2023）",
+"日本能劇傳承之初探",
+"《雙溪樂刊》，1（8），2–6。"]
+],
+
+lecture: [
+["數位化時代傳統樂譜的保存與管理：以音樂編碼倡議為例",
+"2026 年 7 月｜中國北京",
+"發表語言：中文"]
+],
+
+grants: [
+["國立臺灣師範大學鼓勵赴外進修補助", "核定金額：新臺幣 42,000 元"],
+["國家科學及技術委員會補助研究生出席國際會議", "核定金額：新臺幣 25,000 元"],
+["MEC 2026 獎助金", "核定金額：500 歐元"]
+]
+},
+
+ja: {
+name: "李亮",
+subtitle: "国立台湾師範大学 音楽学院 民族音楽研究所 修士課程",
+
+titles: [
+"略歴",
+"学歴",
+"交換留学",
+"研究分野",
+"学会発表",
+"著作",
+"講演",
+"奨学金・研究助成金"
+],
+
+profile: `2001 年、台湾・高雄市生まれ。6 歳よりヴァイオリン、8 歳よりピアノを学ぶ。高校および大学在学中には、指揮法と声楽に関する科目を履修した。東呉大学音楽学科を卒業後、現在は国立台湾師範大学民族音楽研究所修士課程に在籍し、伝統音楽のデータセットの構築および整理を主たる研究関心としている。`,
+
+education: [
+["国立台湾師範大学 民族音楽研究所", "修士課程在籍", "修了予定：2027 年"],
+["東呉大学 音楽学科", "学士", "2019 年 9 月～2023 年 6 月"]
+],
+
+exchange: [
+["淑明女子大学（韓国）", "交換留学生", "2026 年 3 月～2026 年 7 月"]
+],
+
+interests: [
+"先住民族音楽データセットのアーカイヴ化および構築",
+"Music Encoding Initiative（MEI）",
+"工尺譜のデジタル保存およびデータ化"
+],
+
+conferences: [
+["ICTMD MEA 2026", "2026 年 7 月｜台湾・台北",
+"From Digital Archives to Education: The Integration of the 1967 Truku Recordings into Music Education in Taiwan.",
+"発表言語：英語"],
+
+["MEC 2026", "2026 年 5 月｜日本・東京",
+"Encoding the 1967 Truku Field Recordings in MEI: Possibilities, Limitations, and Temporary Solutions",
+"発表言語：英語"],
+
+["Digital Libraries for Musicology (DLfM) 2025", "2025 年 9 月｜韓国・ソウル",
+"Reviving Lost Voices: Digital Archiving of Indigenous Folk Song Field Recordings from 1960s Taiwan.",
+"発表言語：英語"]
+],
+
+publications: [
+["李亮（2025）",
+"ワーグナーの楽劇にみる第三帝国による作品の援用と政治宣伝―《パルジファル》を事例として",
+"『双溪樂刊』1（10），5–15。"],
+
+["李亮（2023）",
+"日本の能楽における伝承に関する一考察",
+"『双溪樂刊』1（8），2–6。"]
+],
+
+lecture: [
+["デジタル時代における伝統楽譜の保存と管理―Music Encoding Initiative を事例として",
+"2026 年 7 月｜中国・北京",
+"発表言語：中国語"]
+],
+
+grants: [
+["国立台湾師範大学 海外研修奨励補助", "受給額：42,000 台湾ドル"],
+["国家科学及技術委員会 大学院生国際会議参加補助", "採択額：25,000 台湾ドル"],
+["MEC 2026 奨学金", "受給額：500 ユーロ"]
+]
+},
+
+ko: {
+name: "이량",
+subtitle: "국립대만사범대학교 음악대학 민족음악학연구소 석사과정",
+
+titles: [
+"약력",
+"학력",
+"교환학생 경력",
+"연구 분야",
+"학술대회 연구 발표 실적",
+"저술",
+"강연",
+"장학금 및 연구 지원금"
+],
+
+profile: `2001년 대만 가오슝에서 출생하였다. 6세부터 바이올린을, 8세부터 피아노를 배웠으며, 고등학교와 대학교 재학 중 지휘법 및 성악 관련 과목을 선택하여 수강하였다. 동오대학교 음악학과를 졸업한 후 현재 국립대만사범대학교 민족음악학연구소 석사과정에 재학 중이며, 주요 연구 관심 분야는 전통음악 데이터셋의 구축과 정리이다.`,
+
+education: [
+["국립대만사범대학교 민족음악학연구소", "석사과정 재학", "졸업 예정 연도: 2027년"],
+["동오대학교 음악학과", "학사", "2019년 9월–2023년 6월"]
+],
+
+exchange: [
+["숙명여자대학교", "교환학생", "2026년 3월–2026년 7월"]
+],
+
+interests: [
+"원주민 음악 데이터셋의 아카이빙 및 구축",
+"Music Encoding Initiative (MEI)",
+"공척보의 디지털 보존 및 데이터화"
+],
+
+conferences: [
+["ICTMD MEA 2026", "2026년 7월｜대만 타이베이",
+"From Digital Archives to Education: The Integration of the 1967 Truku Recordings into Music Education in Taiwan.",
+"발표 언어: 영어"],
+
+["MEC 2026", "2026년 5월｜일본 도쿄",
+"Encoding the 1967 Truku Field Recordings in MEI: Possibilities, Limitations, and Temporary Solutions",
+"발표 언어: 영어"],
+
+["Digital Libraries for Musicology (DLfM) 2025", "2025년 9월｜한국 서울",
+"Reviving Lost Voices: Digital Archiving of Indigenous Folk Song Field Recordings from 1960s Taiwan.",
+"발표 언어: 영어"]
+],
+
+publications: [
+["이량(2025)",
+"바그너 악극에 나타난 제3제국의 전유와 정치적 선전: 《파르지팔》을 중심으로",
+"『솽시 음악 간행물』, 1(10), 5–15."],
+
+["이량(2023)",
+"일본 노가쿠 전승에 관한 예비적 고찰",
+"『솽시 음악 간행물』, 1(8), 2–6."]
+],
+
+lecture: [
+["디지털 시대 전통 악보의 보존과 관리: Music Encoding Initiative를 사례로",
+"2026년 7월｜중국 베이징",
+"발표 언어: 중국어"]
+],
+
+grants: [
+["국립대만사범대학교 해외 연수 장려 지원금", "선정 금액: 신타이완달러 42,000"],
+["국가과학기술위원회 대학원생 국제학술대회 참가 지원금", "선정 금액: 신타이완달러 25,000"],
+["MEC 2026 장학금", "선정 금액: 500유로"]
+]
+}
+
+};
+
+const ids = [
+"profile",
+"education",
+"exchange",
+"interests",
+"conferences",
+"publications",
+"lecture",
+"grants"
+];
+
+function section(id, title, body) {
+    return `<section id="${id}">
+        <h2>${title}</h2>
+        ${body}
+    </section>`;
+}
+
+function renderEducation(items) {
+    return items.map(item => `
+        <div class="entry">
+            <h3>${item[0]}</h3>
+            <p>${item[1]}</p>
+            <p class="meta">${item[2]}</p>
+        </div>
+    `).join("");
+}
+
+function renderConferences(items) {
+    return items.map(item => `
+        <div class="entry">
+            <h3>${item[0]}</h3>
+            <p class="meta">${item[1]}</p>
+            <p class="paper">${item[2]}</p>
+            <p class="meta">${item[3]}</p>
+        </div>
+    `).join("");
+}
+
+function renderPublications(items) {
+    return items.map(item => `
+        <div class="entry">
+            <p>${item[0]}</p>
+            <p>${item[1]}</p>
+            <p class="paper">${item[2]}</p>
+        </div>
+    `).join("");
+}
+
+function renderGrants(items) {
+    return items.map(item => `
+        <div class="entry">
+            <h3>${item[0]}</h3>
+            <p class="meta">${item[1]}</p>
+        </div>
+    `).join("");
+}
+
+function changeLanguage(lang) {
+    const d = data[lang];
+
+    document.documentElement.lang =
+        lang === "zh" ? "zh-TW" : lang;
+
+    document.getElementById("name").textContent = d.name;
+    document.getElementById("subtitle").textContent = d.subtitle;
+
+    document.getElementById("navigation").innerHTML =
+        d.titles.map((title, i) =>
+            `<a href="#${ids[i]}">${title}</a>`
+        ).join("");
+
+    document.getElementById("content").innerHTML =
+
+        section("profile", d.titles[0],
+            `<p>${d.profile}</p>`) +
+
+        section("education", d.titles[1],
+            renderEducation(d.education)) +
+
+        section("exchange", d.titles[2],
+            renderEducation(d.exchange)) +
+
+        section("interests", d.titles[3],
+            `<ul>${d.interests.map(item =>
+                `<li>${item}</li>`
+            ).join("")}</ul>`) +
+
+        section("conferences", d.titles[4],
+            renderConferences(d.conferences)) +
+
+        section("publications", d.titles[5],
+            renderPublications(d.publications)) +
+
+        section("lecture", d.titles[6],
+            renderConferences(d.lecture)) +
+
+        section("grants", d.titles[7],
+            renderGrants(d.grants));
+
+    document.querySelectorAll(".languages button")
+        .forEach(button => button.classList.remove("active"));
+
+    document.getElementById("btn-" + lang)
+        .classList.add("active");
+}
+
+changeLanguage("en");
+
+</script>
 
 </body>
 </html>
-
