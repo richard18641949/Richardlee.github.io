@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liang Lee </title>
+<title>Liang Lee</title>
 <meta name="description" content="Website of Liang Lee, ethnomusicology and digital music archives.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,86 +19,388 @@ main{max-width:1120px;margin:auto;padding:24px 28px 70px}section{padding:38px 0;
 </style>
 </head>
 <body>
-<header><div class="nav"><a class="brand" href="#top">LIANG LEE</a><div class="languages" aria-label="Language"><button data-lang="en">English</button><button data-lang="zh-Hant">繁體中文</button><button data-lang="ja">日本語</button><button data-lang="ko">한국어</button></div></div></header>
-<div id="top" class="hero"><img class="hero-photo" src="profile.webp" alt="Liang Lee holding a music score"><div class="hero-copy"><div class="eyebrow">Academic Portfolio</div><h1 id="name"></h1><div class="rule"></div><p id="role"></p><p id="university"></p></div></div>
+<header>
+  <div class="nav">
+    <a class="brand" href="#top">LIANG LEE</a>
+    <div class="languages" aria-label="Language">
+      <button data-lang="en">English</button>
+      <button data-lang="zh-Hant">繁體中文</button>
+      <button data-lang="ja">日本語</button>
+      <button data-lang="ko">한국어</button>
+    </div>
+  </div>
+</header>
+
+<div id="top" class="hero">
+  <img
+    class="hero-photo"
+    src="https://raw.githubusercontent.com/richard18641949/Richardlee.github.io/main/%E7%94%9F%E6%B4%BB%E7%85%A7.jpg"
+    alt="Liang Lee">
+  <div class="hero-copy">
+    <h1 id="name"></h1>
+    <div class="rule"></div>
+    <p id="role"></p>
+    <p id="university"></p>
+  </div>
+</div>
+
 <nav class="section-nav" id="navigation" aria-label="Sections"></nav>
 <main id="content"></main>
-<footer>© Liang Lee · Academic Portfolio</footer>
+<footer>© Liang Lee</footer>
+
 <script>
 "use strict";
-// Edit the four language versions below. All content is rendered as text.
-const copy={
-en:{
-name:"Liang Lee",role:"M.A. Student in Ethnomusicology",university:"National Taiwan Normal University",
-sections:["Profile","Education","Research Interests","Conference Presentations","Publications","Invited Lectures","Scholarships & Research Grants"],
-bio:"I am an M.A. student in ethnomusicology at National Taiwan Normal University. My research explores Taiwanese Indigenous music, digital music archives, music encoding and the relationship between oral traditions and computational representation.",
-education:[["2027 (expected)","M.A. in Graduate Institute of Ethnomusicology","National Taiwan Normal University"],["2019–2023","B.A. in Music","Soochow University"],["2026","Exchange Student","Sookmyung Women's University, Department of Music"]],
-interests:["Ethnomusicology","Taiwanese Indigenous Music","Digital Music Archives","Music Encoding (MEI)","Music Information Retrieval","East Asian Music Studies"],
-talks:[["2026 · Taipei","ICTMD MEA 2026","From Digital Archives to Education: The Integration of the 1967 Truku Recordings into Music Education in Taiwan"],["2026 · Tokyo","MEC 2026","Encoding the 1967 Truku Field Recordings in MEI: Possibilities, Limitations, and Temporary Solutions"],["2025 · Seoul","DLfM 2025","Reviving Lost Voices: Digital Archiving of Indigenous Folk Song Field Recordings from 1960s Taiwan"]],
-lecture:"Invited lecture","Preserving Traditional Sheet Music in the Digital Age: The Music Encoding Initiative as a Case Study"· Beijing · July 2026",
-grants:["National Taiwan Normal University — Overseas Training Subsidy", "$1,268","National Science and Technology Council — Graduate Student International Conference Subsidy","$755","MEC 2026 Scholarship""$535"],
-approx:"Approximate equivalents; original award currencies are retained."
-},
-"zh-Hant":{
-name:"李亮",role:"民族音樂學碩士生",university:"國立臺灣師範大學",
-sections:["個人簡介","學歷","研究領域","國際研討會發表","學術著作","受邀講座","獎學金與研究補助"],
-bio:"現就讀國立臺灣師範大學民族音樂學碩士班，研究關注有臺灣原住民音樂、數位音樂典藏、音樂編碼",
-education:[["2027（預計畢業）","民族音樂學碩士","國立臺灣師範大學"],["2019–2023","音樂學士","東吳大學"],["2026","交換學生","淑明女子大學音樂系"]],
-interests:["民族音樂學","臺灣原住民音樂","數位音樂典藏","音樂編碼（MEI）","音樂資訊檢索(MIR)","東亞音樂研究"],
-talks:[["2026 · 臺北","ICTMD MEA 2026","From Digital Archives to Education: The Integration of the 1967 Truku Recordings into Music Education in Taiwan"],["2026 · 東京","MEC 2026","Encoding the 1967 Truku Field Recordings in MEI: Possibilities, Limitations, and Temporary Solutions"],["2025 · 首爾","DLfM 2025","Reviving Lost Voices: Digital Archiving of Indigenous Folk Song Field Recordings from 1960s Taiwan"]],
-lecture:"受邀講座" · "數位化時代，保存傳統樂譜的管理:以音樂編碼倡議為例"北京 · 2026年7月",
-grants:["國立臺灣師範大學海外研修補助","核定金額$42,000","國家科學及技術委員會補助國內研究生出席國際學術會議","核定金額$25,000","MEC 2026 Scholarship","核定金額$18,500" ],
-},
-ja:{
-name:"李 亮",role:"民族音楽学専攻 修士課程在籍",university:"国立台湾師範大学",
-sections:["プロフィール","学歴","研究分野","国際学会発表","研究業績","招待講演","奨学金・研究助成"],
-bio:"国立台湾師範大学の修士課程に在籍。台湾先住民の音楽、音楽資料のデジタル・アーカイブ、音楽エンコーディング。",
-education:[["2027（修了予定）","民族音楽学修士課程","国立台湾師範大学"],["2019–2023","音楽学士","東呉大学"],["2026","交換留学生","淑明女子大学 音楽学部"]],
-interests:["民族音楽学","台湾先住民族音楽","音楽資料のデジタル・アーカイブ","Music Encoding Initiative（MEI）","音楽情報検索","東アジア音楽研究"],
-talks:[["2026 · 台北", "From Digital Archives to Education: The Integration of the 1967 Truku Recordings into Music Education in Taiwan","ICTMD MEA 2026"],["2026 · 東京","MEC 2026","Encoding the 1967 Truku Field Recordings in MEI: Possibilities, Limitations, and Temporary Solutions"],["2025 · ソウル","DLfM 2025","Reviving Lost Voices: Digital Archiving of Indigenous Folk Song Field Recordings from 1960s Taiwan"]],
-lecture:"招待講演 · 講演內容:デジタル時代における伝統的な楽譜の保存管理：音楽エンコーディング・イニシアチブを例に" 北京 · 2026年7月",
-grants:["国立台湾師範大学 海外研修補助","国家科学及技術委員会 大学院生国際学会参加補助","MEC 2026 Scholarship"],
-approx:"￥205,083,￥122,073,￥86,457。"
-},
-ko:{
-name:"이량",role:"민족음악학 석사과정",university:"국립대만사범대학교",
-sections:["소개","학력","연구 분야","국제학술대회 발표","연구 업적","초청 강연","장학금 및 연구 지원금"],
-bio:"국립대만사범대학교에서 민족음악학 석사과정에 재학 중이다. 대만 원주민 음악, 디지털 음악 아카이브, 음악 인코딩 및 구전 전통의 계산적 표현을 연구하고 있다.",
-education:[["2027 (졸업 예정)","민족음악학 석사과정","국립대만사범대학교"],["2019–2023","음악학 학사","둥우대학교(대만)"],["2026","교환학생","숙명여자대학교 음악대학"]],
-interests:["민족음악학","대만 원주민 음악","디지털 음악 아카이브","음악 인코딩(MEI)","음악 정보 검색(MIR)","동아시아 음악 연구",],
-talks:[["2026" ,"타이베이" "From Digital Archives to Education: The Integration of the 1967 Truku Recordings into Music Education in Taiwan" ,"ICTMD MEA 2026"],["2026 · 도쿄","MEC 2026","Encoding the 1967 Truku Field Recordings in MEI: Possibilities, Limitations, and Temporary Solutions"],["2025 · 서울","DLfM 2025","Reviving Lost Voices: Digital Archiving of Indigenous Folk Song Field Recordings from 1960s Taiwan"]],
-lecture:"초청 강연 · 베이징","디지털 시대의 전통 악보 보존 관리: 음악 코딩 이니셔티브를 예로 들어"," 2026년 7월",
-grants:["국립대만사범대학교 해외 연수 지원금","국가과학기술위원회 대학원생 국제학술대회 참가 지원금","MEC 2026 Scholarship"],
-approx:"₩17,052,000","₩10,150,000","₩7,189,802"
-}
+
+// Unified data structure for all four languages.
+// talks items: [year/location, conference name, paper title]
+const copy = {
+  en: {
+    name: "Liang Lee",
+    role: "M.A. Student in Ethnomusicology",
+    university: "National Taiwan Normal University",
+    sections: [
+      "Profile",
+      "Education",
+      "Research Interests",
+      "Conference Presentations",
+      "Publications",
+      "Invited Lectures",
+      "Scholarships & Research Grants"
+    ],
+    bio: "I am an M.A. student in ethnomusicology at National Taiwan Normal University. My research explores Taiwanese Indigenous music, digital music archives, and music encoding.",
+    education: [
+      ["2027 (expected)", "M.A. in Graduate Institute of Ethnomusicology", "National Taiwan Normal University"],
+      ["2019–2023", "B.A. in Music", "Soochow University"],
+      ["2026", "Exchange Student", "Sookmyung Women's University, Department of Music"]
+    ],
+    interests: [
+      "Ethnomusicology",
+      "Taiwanese Indigenous Music",
+      "Digital Music Archives",
+      "Music Encoding (MEI)",
+      "Music Information Retrieval",
+      "East Asian Music Studies"
+    ],
+    talks: [
+      [
+        "2026 · Taipei",
+        "ICTMD MEA 2026",
+        "From Digital Archives to Education: The Integration of the 1967 Truku Recordings into Music Education in Taiwan"
+      ],
+      [
+        "2026 · Tokyo",
+        "MEC 2026",
+        "Encoding the 1967 Truku Field Recordings in MEI: Possibilities, Limitations, and Temporary Solutions"
+      ],
+      [
+        "2025 · Seoul",
+        "DLfM 2025",
+        "Reviving Lost Voices: Digital Archiving of Indigenous Folk Song Field Recordings from 1960s Taiwan"
+      ]
+    ],
+    lecture: "Preserving and Managing Traditional Notation in the Digital Age: The Music Encoding Initiative as a Case Study · Beijing · July 2026",
+    grants: [
+      "National Taiwan Normal University — Overseas Training Subsidy",
+      "National Science and Technology Council — Graduate Student International Conference Subsidy",
+      "MEC 2026 Scholarship"
+    ],
+    approx: "Approximate equivalents; original award currencies are retained."
+  },
+
+  "zh-Hant": {
+    name: "李亮",
+    role: "民族音樂學碩士生",
+    university: "國立臺灣師範大學",
+    sections: [
+      "個人簡介",
+      "學歷",
+      "研究領域",
+      "國際研討會發表",
+      "學術著作",
+      "受邀講座",
+      "獎學金與研究補助"
+    ],
+    bio: "現就讀國立臺灣師範大學民族音樂學碩士班，研究關注臺灣原住民音樂、數位音樂典藏與音樂編碼。",
+    education: [
+      ["2027（預計畢業）", "民族音樂學碩士", "國立臺灣師範大學"],
+      ["2019–2023", "音樂學士", "東吳大學"],
+      ["2026", "交換學生", "淑明女子大學音樂系"]
+    ],
+    interests: [
+      "民族音樂學",
+      "臺灣原住民音樂",
+      "數位音樂典藏",
+      "音樂編碼（MEI）",
+      "音樂資訊檢索（MIR）",
+      "東亞音樂研究"
+    ],
+    talks: [
+      [
+        "2026 · 臺北",
+        "ICTMD MEA 2026",
+        "From Digital Archives to Education: The Integration of the 1967 Truku Recordings into Music Education in Taiwan"
+      ],
+      [
+        "2026 · 東京",
+        "MEC 2026",
+        "Encoding the 1967 Truku Field Recordings in MEI: Possibilities, Limitations, and Temporary Solutions"
+      ],
+      [
+        "2025 · 首爾",
+        "DLfM 2025",
+        "Reviving Lost Voices: Digital Archiving of Indigenous Folk Song Field Recordings from 1960s Taiwan"
+      ]
+    ],
+    lecture: "數位化時代，保存傳統樂譜的管理：以音樂編碼倡議為例 · 北京 · 2026年7月",
+    grants: [
+      "國立臺灣師範大學海外研修補助",
+      "國家科學及技術委員會補助國內研究生出席國際學術會議",
+      "MEC 2026 Scholarship"
+    ],
+    approx: "約略換算；實際核發以原幣別為準。"
+  },
+
+  ja: {
+    name: "李 亮",
+    role: "民族音楽学専攻 修士課程在籍",
+    university: "国立台湾師範大学",
+    sections: [
+      "プロフィール",
+      "学歴",
+      "研究分野",
+      "国際学会発表",
+      "研究業績",
+      "招待講演",
+      "奨学金・研究助成"
+    ],
+    bio: "国立台湾師範大学の修士課程に在籍。台湾先住民の音楽、音楽資料のデジタル・アーカイブ、音楽エンコーディングを研究している。",
+    education: [
+      ["2027（修了予定）", "民族音楽学修士課程", "国立台湾師範大学"],
+      ["2019–2023", "音楽学士", "東呉大学"],
+      ["2026", "交換留学生", "淑明女子大学 音楽学部"]
+    ],
+    interests: [
+      "民族音楽学",
+      "台湾先住民族音楽",
+      "音楽資料のデジタル・アーカイブ",
+      "Music Encoding Initiative（MEI）",
+      "音楽情報検索",
+      "東アジア音楽研究"
+    ],
+    talks: [
+      [
+        "2026 · 台北",
+        "ICTMD MEA 2026",
+        "From Digital Archives to Education: The Integration of the 1967 Truku Recordings into Music Education in Taiwan"
+      ],
+      [
+        "2026 · 東京",
+        "MEC 2026",
+        "Encoding the 1967 Truku Field Recordings in MEI: Possibilities, Limitations, and Temporary Solutions"
+      ],
+      [
+        "2025 · ソウル",
+        "DLfM 2025",
+        "Reviving Lost Voices: Digital Archiving of Indigenous Folk Song Field Recordings from 1960s Taiwan"
+      ]
+    ],
+    lecture: "デジタル時代における伝統楽譜の保存・管理：Music Encoding Initiative（MEI）を事例として · 北京 · 2026年7月",
+    grants: [
+      "国立台湾師範大学 海外研修補助",
+      "国家科学及技術委員会 大学院生国際学会参加補助",
+      "MEC 2026 Scholarship"
+    ],
+    approx: "参考換算額；実際の支給額は原通貨による。"
+  },
+
+  ko: {
+    name: "이량",
+    role: "민족음악학 석사과정",
+    university: "국립대만사범대학교",
+    sections: [
+      "소개",
+      "학력",
+      "연구 분야",
+      "국제학술대회 발표",
+      "연구 업적",
+      "초청 강연",
+      "장학금 및 연구 지원금"
+    ],
+    bio: "국립대만사범대학교에서 민족음악학 석사과정에 재학 중이다. 대만 원주민 음악, 디지털 음악 아카이브, 음악 인코딩을 연구하고 있다.",
+    education: [
+      ["2027 (졸업 예정)", "민족음악학 석사과정", "국립대만사범대학교"],
+      ["2019–2023", "음악학 학사", "둥우대학교(대만)"],
+      ["2026", "교환학생", "숙명여자대학교 음악대학"]
+    ],
+    interests: [
+      "민족음악학",
+      "대만 원주민 음악",
+      "디지털 음악 아카이브",
+      "음악 인코딩(MEI)",
+      "음악 정보 검색(MIR)",
+      "동아시아 음악 연구"
+    ],
+    talks: [
+      [
+        "2026 · 타이베이",
+        "ICTMD MEA 2026",
+        "From Digital Archives to Education: The Integration of the 1967 Truku Recordings into Music Education in Taiwan"
+      ],
+      [
+        "2026 · 도쿄",
+        "MEC 2026",
+        "Encoding the 1967 Truku Field Recordings in MEI: Possibilities, Limitations, and Temporary Solutions"
+      ],
+      [
+        "2025 · 서울",
+        "DLfM 2025",
+        "Reviving Lost Voices: Digital Archiving of Indigenous Folk Song Field Recordings from 1960s Taiwan"
+      ]
+    ],
+    lecture: "디지털 시대의 전통 악보 보존 및 관리: 음악 인코딩 이니셔티브(MEI)를 사례로 · 베이징 · 2026년 7월",
+    grants: [
+      "국립대만사범대학교 해외 연수 지원금",
+      "국가과학기술위원회 대학원생 국제학술대회 참가 지원금",
+      "MEC 2026 Scholarship"
+    ],
+    approx: "참고 환산액이며, 실제 지급은 원 통화 기준입니다."
+  }
 };
+
 // Indicative fixed rates, 19 December 2026; update manually as needed.
 // Currency units per TWD. EUR award remains denominated in EUR.
-const rates={USD:0.030197,JPY:4.88293,KRW:406,EUR:0.02824};
-const awards=[{amount:42000,currency:"TWD"},{amount:25000,currency:"TWD"},{amount:500,currency:"EUR"}];
-const target={en:"USD","zh-Hant":"TWD",ja:"JPY",ko:"KRW"};
-const locale={en:"en-US","zh-Hant":"zh-TW",ja:"ja-JP",ko:"ko-KR"};
-function money(n,c,l){return new Intl.NumberFormat(locale[l],{style:"currency",currency:c,maximumFractionDigits:c==="USD"?2:0}).format(n)}
-function awardAmount(a,l){const t=target[l];const original=money(a.amount,a.currency,l);if(t===a.currency)return original;const twd=a.currency==="TWD"?a.amount:a.amount/rates[a.currency];return original+" ≈ "+money(twd*rates[t],t,l)}
-function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
-function render(l){
- const d=copy[l]||copy.en;document.documentElement.lang=l;
- for(const k of ["name","role","university"])document.getElementById(k).textContent=d[k];
- document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===l)));
- const main=document.getElementById("content"),nav=document.getElementById("navigation");main.replaceChildren();nav.replaceChildren();
- const ids=["profile","education","research","conferences","publications","lectures","grants"];
- const sections=ids.map((id,i)=>{const a=el("a",d.sections[i]);a.href="#"+id;nav.append(a);const s=el("section");s.id=id;s.append(el("h2",d.sections[i]));main.append(s);return s});
- sections[0].append(el("p",d.bio));
- const edu=el("div",undefined,"cards");d.education.forEach(([year,title,place])=>{const c=el("article",undefined,"card");c.append(el("div",year,"year"),el("h3",title),el("p",place));edu.append(c)});sections[1].append(edu);
- const tags=el("div",undefined,"tags");d.interests.forEach(x=>tags.append(el("span",x,"tag")));sections[2].append(tags);
- const talks=el("div",undefined,"cards");d.talks.forEach(([year,title,detail])=>{const c=el("article",undefined,"card");c.append(el("div",year,"year"),el("h3",title));if(detail)c.append(el("p",detail));talks.append(c)});sections[3].append(talks);
- // No publication titles were supplied; keep this section hidden until verified.
- sections[4].hidden=true;nav.children[4].hidden=true;
- sections[5].append(el("p",d.lecture));
- const grants=el("div",undefined,"cards");awards.forEach((a,i)=>{const c=el("article",undefined,"card");c.append(el("h3",d.grants[i]),el("p",awardAmount(a,l),"amount"));grants.append(c)});sections[6].append(grants,el("p",d.approx,"note"));
- sections[6].append(el("p",({en:"Indicative exchange rates: 19 December 2026.", "zh-Hant":"參考匯率日期：2026年12月19日。",ja:"参考為替レート：2026年12月19日。",ko:"참고 환율 기준일: 2026년 12월 19일."})[l],"note"));
+const rates = { USD: 0.030197, JPY: 4.88293, KRW: 406, EUR: 0.02824 };
+const awards = [
+  { amount: 42000, currency: "TWD" },
+  { amount: 25000, currency: "TWD" },
+  { amount: 500, currency: "EUR" }
+];
+const target = { en: "USD", "zh-Hant": "TWD", ja: "JPY", ko: "KRW" };
+const locale = { en: "en-US", "zh-Hant": "zh-TW", ja: "ja-JP", ko: "ko-KR" };
+
+function money(n, c, l) {
+  // Force "TWD" code instead of locale symbol (e.g. NT$)
+  if (c === "TWD") {
+    return "TWD " + new Intl.NumberFormat(locale[l], {
+      maximumFractionDigits: 0
+    }).format(n);
+  }
+  return new Intl.NumberFormat(locale[l], {
+    style: "currency",
+    currency: c,
+    maximumFractionDigits: c === "USD" ? 2 : 0
+  }).format(n);
 }
-document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>render(b.dataset.lang)));
+
+function awardAmount(a, l) {
+  const t = target[l];
+  const original = money(a.amount, a.currency, l);
+  if (t === a.currency) return original;
+  // Chinese version: MEC 2026 Scholarship (EUR 500) shown as NT$17,750
+  if (l === "zh-Hant" && a.currency === "EUR") {
+    return original + " ≈ " + money(17750, "TWD", l);
+  }
+  const twd = a.currency === "TWD" ? a.amount : a.amount / rates[a.currency];
+  return original + " ≈ " + money(twd * rates[t], t, l);
+}
+
+function el(tag, txt, cls) {
+  const e = document.createElement(tag);
+  if (txt !== undefined) e.textContent = txt;
+  if (cls) e.className = cls;
+  return e;
+}
+
+function render(l) {
+  const d = copy[l] || copy.en;
+  document.documentElement.lang = l;
+
+  for (const k of ["name", "role", "university"]) {
+    document.getElementById(k).textContent = d[k];
+  }
+
+  document.querySelectorAll("[data-lang]").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === l))
+  );
+
+  const main = document.getElementById("content");
+  const nav = document.getElementById("navigation");
+  main.replaceChildren();
+  nav.replaceChildren();
+
+  const ids = ["profile", "education", "research", "conferences", "publications", "lectures", "grants"];
+  const sections = ids.map((id, i) => {
+    const a = el("a", d.sections[i]);
+    a.href = "#" + id;
+    nav.append(a);
+    const s = el("section");
+    s.id = id;
+    s.append(el("h2", d.sections[i]));
+    main.append(s);
+    return s;
+  });
+
+  // Profile
+  sections[0].append(el("p", d.bio));
+
+  // Education
+  const edu = el("div", undefined, "cards");
+  d.education.forEach(([year, title, place]) => {
+    const c = el("article", undefined, "card");
+    c.append(el("div", year, "year"), el("h3", title), el("p", place));
+    edu.append(c);
+  });
+  sections[1].append(edu);
+
+  // Research Interests
+  const tags = el("div", undefined, "tags");
+  d.interests.forEach(x => tags.append(el("span", x, "tag")));
+  sections[2].append(tags);
+
+  // Conference Presentations
+  // Structure: [year/location, conference, paper title]
+  const talks = el("div", undefined, "cards");
+  d.talks.forEach(([year, conference, title]) => {
+    const c = el("article", undefined, "card");
+    c.append(el("div", year, "year"), el("h3", conference), el("p", title));
+    talks.append(c);
+  });
+  sections[3].append(talks);
+
+  // Publications — hidden until content is supplied
+  sections[4].hidden = true;
+  nav.children[4].hidden = true;
+
+  // Invited Lectures
+  sections[5].append(el("p", d.lecture));
+
+  // Scholarships & Research Grants
+  const grants = el("div", undefined, "cards");
+  awards.forEach((a, i) => {
+    const c = el("article", undefined, "card");
+    c.append(el("h3", d.grants[i]), el("p", awardAmount(a, l), "amount"));
+    grants.append(c);
+  });
+  sections[6].append(grants);
+  sections[6].append(el("p", d.approx, "note"));
+  sections[6].append(
+    el(
+      "p",
+      {
+        en: "Indicative exchange rates: 19 December 2026.",
+        "zh-Hant": "參考匯率日期：2026年12月19日。",
+        ja: "参考為替レート：2026年12月19日。",
+        ko: "참고 환율 기준일: 2026년 12월 19일."
+      }[l],
+      "note"
+    )
+  );
+}
+
+document.querySelectorAll("[data-lang]").forEach(b =>
+  b.addEventListener("click", () => render(b.dataset.lang))
+);
+
 render("en");
 </script>
 </body>
